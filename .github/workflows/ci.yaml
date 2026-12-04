@@ -60,3 +60,5 @@ jobs:
 
       - name: Run test suite
         run: composer run-script --timeout=600 test
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

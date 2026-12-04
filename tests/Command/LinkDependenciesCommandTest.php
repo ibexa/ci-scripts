@@ -48,7 +48,7 @@ class LinkDependenciesCommandTest extends TestCase
     protected function setUp(): void
     {
         $tokenProvider = $this->createMock(ComposerLocalTokenProvider::class);
-        $tokenProvider->method('getGithubToken')->willReturn(null);
+        $tokenProvider->method('getGithubToken')->willReturn(getenv('GITHUB_TOKEN') ?: null);
         $this->fileSystemRoot = vfsStream::setup();
         $this->commandTester = new CommandTester(
             new LinkDependenciesCommand($this->fileSystemRoot->url(), $tokenProvider)
