@@ -22,6 +22,13 @@ if [[ -z "${DEPENDENCY_PACKAGE_NAME}" ]]; then
     exit 2
 fi
 
+# Cohesivo comes in two setups: "cohesivo" and "cohesivo-commerce-sdk" (Cohesivo with the Commerce SDK on top).
+# Both are built from the Cohesivo skeleton and contain all the packages, unlike the editions of the website skeleton.
+IS_COHESIVO=false
+if [[ "$PROJECT_EDITION" == "cohesivo" || "$PROJECT_EDITION" == "cohesivo-commerce-sdk" ]]; then
+    IS_COHESIVO=true
+fi
+
 echo '> Preparing project containers using the following setup:'
 echo "- PROJECT_BUILD_DIR=${PROJECT_BUILD_DIR}"
 echo "- DEPENDENCY_PACKAGE_NAME=${DEPENDENCY_PACKAGE_NAME}"
@@ -60,7 +67,7 @@ ${PHP_IMAGE}
 
 # Cohesivo is not an edition of the website skeleton, it has a skeleton of its own
 PROJECT_SKELETON=ibexa/website-skeleton
-if [[ "$PROJECT_EDITION" == "cohesivo" ]]; then
+if [[ "$IS_COHESIVO" == "true" ]]; then
     PROJECT_SKELETON=ibexa/cohesivo-skeleton
 fi
 
@@ -89,7 +96,7 @@ docker exec install_dependencies composer update --no-scripts --ansi
 allow_behat_env
 # The skeleton of Cohesivo requires the whole product already, whose packages register their Behat contexts in the
 # behat environment, which cannot boot before ibexa/behat is installed. The scripts run again at the end, in the container.
-if [[ "$PROJECT_EDITION" != "cohesivo" ]]; then
+if [[ "$IS_COHESIVO" != "true" ]]; then
     docker exec install_dependencies composer run-script post-update-cmd --ansi
 fi
 
@@ -106,7 +113,7 @@ if [[ "$PROJECT_EDITION" != "oss" ]]; then
 
     editions=(commerce experience headless)
     # Cohesivo contains all the packages, there are no higher editions whose packages should be excluded
-    if [[ "$PROJECT_EDITION" == "cohesivo" ]]; then
+    if [[ "$IS_COHESIVO" == "true" ]]; then
         editions=()
     fi
 
@@ -155,6 +162,10 @@ docker exec install_dependencies composer require ibexa/${PROJECT_EDITION}:${PRO
 docker exec install_dependencies git config --global --add safe.directory /var/www && git init && git add .
 
 # Execute recipes
+# The Commerce SDK is installed on top of Cohesivo, so the recipe of Cohesivo has to be executed as well
+if [[ "$PROJECT_EDITION" == "cohesivo-commerce-sdk" ]]; then
+    docker exec install_dependencies composer recipes:install ibexa/cohesivo --force --reset --ansi
+fi
 docker exec install_dependencies composer recipes:install ibexa/${PROJECT_EDITION} --force --reset --ansi
 docker exec install_dependencies composer recipes:install ${DEPENDENCY_PACKAGE_NAME} --force --reset --ansi
 
@@ -174,7 +185,7 @@ if [[ "$PROJECT_EDITION" != "oss" ]]; then
   fi
 
 fi
-if [[ "$PROJECT_EDITION" == "commerce" ]]; then
+if [[ "$PROJECT_EDITION" == "commerce" || "$PROJECT_EDITION" == "cohesivo-commerce-sdk" ]]; then
   docker exec install_dependencies composer require ibexa/shopping-list:$PROJECT_VERSION --no-scripts --ansi --no-update
 fi
 
@@ -210,10 +221,13 @@ echo "> Display composer.json for debugging"
 cat composer.json
 
 # Cohesivo has no Behat configuration of its own, it is tested with the one of the Experience edition
-# (the one of Commerce imports the suites of packages that Cohesivo does not install)
+# (the one of Commerce imports the suites of packages that Cohesivo does not install).
+# With the Commerce SDK those packages (payment, shipping, storefront) are installed, so the one of Commerce is used.
 BEHAT_EDITION=$PROJECT_EDITION
 if [[ "$PROJECT_EDITION" == "cohesivo" ]]; then
     BEHAT_EDITION=experience
+elif [[ "$PROJECT_EDITION" == "cohesivo-commerce-sdk" ]]; then
+    BEHAT_EDITION=commerce
 fi
 
 # Create a default Behat configuration file
@@ -234,7 +248,7 @@ export PERCY_BRANCH=$VERSION
 
 # TEMPORARY WORKAROUND, only to verify the cause (remove before merging): the runner disk is more than 90% full after the
 # build, so Elasticsearch refuses to allocate the shards of its indices above its high disk watermark.
-if [[ "$PROJECT_EDITION" == "cohesivo" && -f doc/docker/elastic.yml ]]; then
+if [[ "$IS_COHESIVO" == "true" && -f doc/docker/elastic.yml ]]; then
     sudo perl -0pi -e 's/^(\s*)- discovery\.type=single-node$/$&\n$1- cluster.routing.allocation.disk.threshold_enabled=false/m' doc/docker/elastic.yml
     grep -n 'threshold_enabled' doc/docker/elastic.yml
 fi
