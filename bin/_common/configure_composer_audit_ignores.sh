@@ -18,6 +18,19 @@ add_audit_ignores() {
 
 ALL_PHP_ADVISORIES=(
     PKSA-w9tt-7782-78jx
+    PKSA-6qnp-f1m6-z5rd
+    PKSA-4tv9-q4tx-dtbw
+    PKSA-73fb-bh12-j3mr
+    PKSA-xfg8-539h-2dnq
+    PKSA-tmwv-kd81-1s1f
+    PKSA-8zrx-kb98-ks5r
+    PKSA-7hp8-6jmc-8rnm
+    PKSA-yw1m-4rb2-k62j
+)
+
+OVERBROAD_RANGE_ADVISORIES=(
+    PKSA-jms4-fggn-5mmn
+    PKSA-dsd6-6541-26zs
 )
 
 PHP74_ADVISORIES=(
@@ -66,6 +79,10 @@ PHP_VERSION=${PHP_MAJOR_VERSION}.${PHP_MINOR_VERSION}
 add_audit_ignores \
     "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP" \
     "${ALL_PHP_ADVISORIES[@]}"
+
+add_audit_ignores \
+    "The affected version range published on Packagist covers every version of the 3rd party component, including the fixed ones" \
+    "${OVERBROAD_RANGE_ADVISORIES[@]}"
 
 if [[ "$PHP_VERSION" = "7.4" ]]; then
     add_audit_ignores \
