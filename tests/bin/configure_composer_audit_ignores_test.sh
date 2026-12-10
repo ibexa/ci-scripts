@@ -44,30 +44,32 @@ assert_line_count() {
 }
 
 run_for_version 7.3
-assert_line_count 41
+assert_line_count 50
 grep -q PKSA-w9tt-7782-78jx "$OUTPUT"
 ! grep -q PKSA-xwpn-zs9j-6wy5 "$OUTPUT"
 
 run_for_version 7.4.33
-assert_line_count 44
+assert_line_count 53
 grep -q PKSA-xwpn-zs9j-6wy5 "$OUTPUT"
 grep -q PKSA-8zx5-v2nz-58pb "$OUTPUT"
 grep -q PKSA-hjpc-r7p2-zyfx "$OUTPUT"
 grep -q PKSA-w9tt-7782-78jx "$OUTPUT"
 
 run_for_version 8.0
-assert_line_count 41
+assert_line_count 50
 ! grep -q PKSA-xwpn-zs9j-6wy5 "$OUTPUT"
 
 run_for_version 8.1
-assert_line_count 11
+assert_line_count 20
 grep -q PKSA-w9tt-7782-78jx "$OUTPUT"
 
 run_for_version 8.3
-assert_line_count 11
+assert_line_count 20
 grep -q PKSA-yw1m-4rb2-k62j "$OUTPUT"
 grep -q PKSA-jms4-fggn-5mmn "$OUTPUT"
 grep -q PKSA-dsd6-6541-26zs "$OUTPUT"
+grep -q '"ibexa/fieldtype-richtext"' "$OUTPUT"
+grep -q '"ibexa/user"' "$OUTPUT"
 
 if COMPOSER_CALLS_OUTPUT=$OUTPUT PATH="${TEST_DIR}:${PATH}" COMPOSER_FAILURE=1 bash "$SCRIPT" 7.3; then
     echo 'Expected a Composer failure to be propagated' >&2

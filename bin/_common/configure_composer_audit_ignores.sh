@@ -8,9 +8,9 @@ add_audit_ignores() {
     local reason=$1
     shift
 
-    local advisory
-    for advisory in "$@"; do
-        composer config audit.ignore --json --merge "{\"${advisory}\":\"${reason}\"}"
+    local entry
+    for entry in "$@"; do
+        composer config audit.ignore --json --merge "{\"${entry}\":\"${reason}\"}"
     done
 
     return 0
@@ -31,6 +31,18 @@ ALL_PHP_ADVISORIES=(
 OVERBROAD_RANGE_ADVISORIES=(
     PKSA-jms4-fggn-5mmn
     PKSA-dsd6-6541-26zs
+)
+
+IBEXA_PACKAGES=(
+    ibexa/admin-ui
+    ibexa/admin-ui-assets
+    ibexa/core
+    ibexa/fieldtype-richtext
+    ibexa/graphql
+    ibexa/http-cache
+    ibexa/post-install
+    ibexa/solr
+    ibexa/user
 )
 
 PHP74_ADVISORIES=(
@@ -83,6 +95,10 @@ add_audit_ignores \
 add_audit_ignores \
     "The affected version range published on Packagist covers every version of the 3rd party component, including the fixed ones" \
     "${OVERBROAD_RANGE_ADVISORIES[@]}"
+
+add_audit_ignores \
+    "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions" \
+    "${IBEXA_PACKAGES[@]}"
 
 if [[ "$PHP_VERSION" = "7.4" ]]; then
     add_audit_ignores \
