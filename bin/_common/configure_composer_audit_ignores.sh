@@ -33,6 +33,12 @@ OVERBROAD_RANGE_ADVISORIES=(
     PKSA-dsd6-6541-26zs
 )
 
+JANE_PHP_7_ADVISORIES=(
+    PKSA-nc2w-7z6g-9cgp
+    PKSA-ssz8-rhq3-4yrf
+    PKSA-428g-81ff-z5hs
+)
+
 IBEXA_PACKAGES=(
     ibexa/admin-ui
     ibexa/admin-ui-assets
@@ -99,6 +105,10 @@ add_audit_ignores \
 add_audit_ignores \
     "The affected version range published on Packagist covers every version of the 3rd party component, including the fixed ones" \
     "${OVERBROAD_RANGE_ADVISORIES[@]}"
+
+add_audit_ignores \
+    "The affected 3rd party component has no fixed version on the 7.x line required by ibexa/connector-quable, the fix exists only in the BC-breaking 8.x line" \
+    "${JANE_PHP_7_ADVISORIES[@]}"
 
 add_audit_ignores \
     "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions" \
