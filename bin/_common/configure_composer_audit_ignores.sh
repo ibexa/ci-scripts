@@ -84,6 +84,10 @@ PHP7X_PHP80_ADVISORIES=(
     PKSA-hjpc-r7p2-zyfx
 )
 
+PHP_BELOW_82_ADVISORIES=(
+    PKSA-gxrx-sxdy-684f
+)
+
 PHP_VERSION_INPUT=${1:-$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')}
 IFS=. read -r PHP_MAJOR_VERSION PHP_MINOR_VERSION _ <<< "$PHP_VERSION_INPUT"
 PHP_VERSION=${PHP_MAJOR_VERSION}.${PHP_MINOR_VERSION}
@@ -110,4 +114,10 @@ if [[ "$PHP_VERSION" = "7.3" ]] || [[ "$PHP_VERSION" = "7.4" ]] || [[ "$PHP_VERS
     add_audit_ignores \
         "The affected version of 3rd party component is installed on PHP ${PHP_VERSION}. There is no alternative supporting PHP ${PHP_VERSION}. Consider upgrading to PHP 8.1+" \
         "${PHP7X_PHP80_ADVISORIES[@]}"
+fi
+
+if [[ "$PHP_MAJOR_VERSION" -lt 8 ]] || { [[ "$PHP_MAJOR_VERSION" -eq 8 ]] && [[ "$PHP_MINOR_VERSION" -lt 2 ]]; }; then
+    add_audit_ignores \
+        "The affected version of 3rd party component is installed on PHP ${PHP_VERSION}. There is no alternative supporting PHP ${PHP_VERSION}. Consider upgrading to PHP 8.2+" \
+        "${PHP_BELOW_82_ADVISORIES[@]}"
 fi
