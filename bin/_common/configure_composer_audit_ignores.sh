@@ -53,10 +53,8 @@ IBEXA_PACKAGES=(
     ibexa/user
 )
 
-PHP74_ADVISORIES=(
-    PKSA-xwpn-zs9j-6wy5
-    PKSA-sf9j-1gs7-xzvx
-    PKSA-7h5p-prw9-w5nr
+PHP74_PACKAGES=(
+    webonyx/graphql-php
 )
 
 PHP7X_PHP80_ADVISORIES=(
@@ -119,7 +117,7 @@ add_audit_ignores \
 if [[ "$PHP_VERSION" = "7.4" ]]; then
     add_audit_ignores \
         "The affected version of 3rd party component is installed on PHP 7.4. There is no alternative supporting PHP 7.4. Consider upgrading to PHP 8.1+" \
-        "${PHP74_ADVISORIES[@]}"
+        "${PHP74_PACKAGES[@]}"
 fi
 
 if [[ "$PHP_VERSION" = "7.3" ]] || [[ "$PHP_VERSION" = "7.4" ]] || [[ "$PHP_VERSION" = "8.0" ]]; then
