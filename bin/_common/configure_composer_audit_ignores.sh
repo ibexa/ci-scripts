@@ -57,37 +57,14 @@ PHP74_PACKAGES=(
     webonyx/graphql-php
 )
 
+PHP7X_PHP80_PACKAGES=(
+    twig/twig
+)
+
 PHP7X_PHP80_ADVISORIES=(
-    PKSA-5k7f-wvjj-jrgw
-    PKSA-sjvz-tbbr-vwth
-    PKSA-h8hf-ytnd-5t9q
-    PKSA-wwb1-81rc-pd65
-    PKSA-hgmw-wn4d-hpcy
-    PKSA-kvv6-36cr-fkzb
-    PKSA-n14z-jjjg-g8vd
-    PKSA-3mcc-k66d-pydb
-    PKSA-gw7n-z4yx-7xjt
-    PKSA-dpx1-78wg-1kqs
-    PKSA-21g2-dzjv-sky5
-    PKSA-v3kg-5xkr-pykw
-    PKSA-yhcn-xrg3-68b1
-    PKSA-2wrf-1xmk-1pky
-    PKSA-6319-ffpf-gx66
-    PKSA-n7sg-8f52-pqtf
-    PKSA-8kk8-h2xr-h5nx
     PKSA-2rbx-bjdx-4d4d
     PKSA-fs5b-x5k4-1h39
-    PKSA-fbvq-z33h-r2np
-    PKSA-g9zw-qxh8-pq8w
-    PKSA-yd6k-t2gh-1m43
-    PKSA-1tmc-rt7x-12w6
-    PKSA-xx6c-6d96-db2w
     PKSA-8zx5-v2nz-58pb
-    PKSA-hs2m-ms65-2zgg
-    PKSA-tfq6-ydd8-dhbf
-    PKSA-v6ry-d7gg-9dnc
-    PKSA-szz8-81wy-3x8z
-    PKSA-hjpc-r7p2-zyfx
 )
 
 PHP_BELOW_82_ADVISORIES=(
@@ -123,6 +100,7 @@ fi
 if [[ "$PHP_VERSION" = "7.3" ]] || [[ "$PHP_VERSION" = "7.4" ]] || [[ "$PHP_VERSION" = "8.0" ]]; then
     add_audit_ignores \
         "The affected version of 3rd party component is installed on PHP ${PHP_VERSION}. There is no alternative supporting PHP ${PHP_VERSION}. Consider upgrading to PHP 8.1+" \
+        "${PHP7X_PHP80_PACKAGES[@]}" \
         "${PHP7X_PHP80_ADVISORIES[@]}"
 fi
 
