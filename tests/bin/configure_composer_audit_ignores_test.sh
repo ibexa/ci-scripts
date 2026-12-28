@@ -44,24 +44,27 @@ assert_line_count() {
 }
 
 run_for_version 7.3
-assert_line_count 30
+assert_line_count 31
 grep -q PKSA-gxrx-sxdy-684f "$OUTPUT"
 grep -q PKSA-w9tt-7782-78jx "$OUTPUT"
 grep -q '"twig/twig"' "$OUTPUT"
+grep -q PKSA-w7t4-dwnw-cpj2 "$OUTPUT"
 ! grep -q '"webonyx/graphql-php"' "$OUTPUT"
 
 run_for_version 7.4.33
-assert_line_count 31
+assert_line_count 32
 grep -q PKSA-gxrx-sxdy-684f "$OUTPUT"
 grep -q '"webonyx/graphql-php"' "$OUTPUT"
 grep -q PKSA-8zx5-v2nz-58pb "$OUTPUT"
 grep -q '"twig/twig"' "$OUTPUT"
+grep -q PKSA-w7t4-dwnw-cpj2 "$OUTPUT"
 grep -q PKSA-w9tt-7782-78jx "$OUTPUT"
 
 run_for_version 8.0
-assert_line_count 30
+assert_line_count 31
 grep -q PKSA-gxrx-sxdy-684f "$OUTPUT"
 grep -q '"twig/twig"' "$OUTPUT"
+grep -q PKSA-w7t4-dwnw-cpj2 "$OUTPUT"
 ! grep -q '"webonyx/graphql-php"' "$OUTPUT"
 
 run_for_version 8.1
@@ -69,6 +72,7 @@ assert_line_count 26
 grep -q PKSA-gxrx-sxdy-684f "$OUTPUT"
 grep -q PKSA-w9tt-7782-78jx "$OUTPUT"
 ! grep -q '"twig/twig"' "$OUTPUT"
+! grep -q PKSA-w7t4-dwnw-cpj2 "$OUTPUT"
 
 run_for_version 8.2
 assert_line_count 25

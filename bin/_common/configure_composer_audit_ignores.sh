@@ -65,6 +65,7 @@ PHP7X_PHP80_ADVISORIES=(
     PKSA-2rbx-bjdx-4d4d
     PKSA-fs5b-x5k4-1h39
     PKSA-8zx5-v2nz-58pb
+    PKSA-w7t4-dwnw-cpj2
 )
 
 PHP_BELOW_82_ADVISORIES=(
