@@ -26,6 +26,9 @@ ALL_PHP_ADVISORIES=(
     PKSA-8zrx-kb98-ks5r
     PKSA-7hp8-6jmc-8rnm
     PKSA-yw1m-4rb2-k62j
+    PKSA-q5t3-8g8c-p7t9
+    PKSA-vkg8-98zx-4wms
+    PKSA-drj8-zmg7-q2hs
 )
 
 OVERBROAD_RANGE_ADVISORIES=(
